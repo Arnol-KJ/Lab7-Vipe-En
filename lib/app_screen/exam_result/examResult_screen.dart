@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:lab7/model/student_model.dart';
 import 'package:lab7/app_screen/exam_result/edit_examResult_screen.dart';
+import 'package:lab7/app_screen/exam_result/add_examResult_screen.dart';
 
-String ipA = '10.86.253.14'; // ipconf
+String ipA = '192.168.31.33'; // ipconf
 
 class ExamresultScreen extends StatefulWidget {
   static const routeName = '/examresult';
@@ -73,13 +74,13 @@ class _ExamresultScreenState extends State<ExamresultScreen> {
           IconButton(
             onPressed: () async {
               // TODO: ไปหน้า Add ExamResult
-              // await Navigator.push(
-              //   context,
-              //   MaterialPageRoute(
-              //     builder: (context) => AddExamResultScreen(),
-              //   ),
-              // );
-              // _refreshData();
+              await Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => AddExamresultScreen(),
+                ),
+              );
+              _refreshData();
               
               // แสดง Snackbar แทนถ้ายังไม่มีหน้า Add
               ScaffoldMessenger.of(context).showSnackBar(

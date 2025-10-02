@@ -4,15 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:lab7/model/student_model.dart';
 
-String ipA = '10.86.253.14'; // ipconf
+String ipA = '192.168.31.33'; // ipconf
 
 class AddCourseScreen extends StatefulWidget {
   const AddCourseScreen({super.key});
   @override
-  State<AddCourseScreen> createState() => _AddCourseScreen();
+  State<AddCourseScreen> createState() => _AddCourseScreenState();
 }
 
-class _AddCourseScreen extends State<AddCourseScreen> {
+class _AddCourseScreenState extends State<AddCourseScreen> {
   Course? course;
   TextEditingController nameController = TextEditingController();
   TextEditingController codeController = TextEditingController();
@@ -34,11 +34,12 @@ class _AddCourseScreen extends State<AddCourseScreen> {
             onPressed: () async {
               int rt = await addCourse(
                 Course(
-                  courseId: course!.courseId,
+                  courseId: codeController.text,
                   courseName: nameController.text,
                   courseCredit: creditController.text,
                 ),
               );
+              print(rt);
               if (rt != 0) {
                 Navigator.pop(context);
               }
@@ -54,7 +55,6 @@ class _AddCourseScreen extends State<AddCourseScreen> {
           children: [
             TextField(
               controller: codeController,
-              keyboardType: TextInputType.number,
               enabled: true,
               decoration: const InputDecoration(
                 border: OutlineInputBorder(),
@@ -101,10 +101,16 @@ Future<int> addCourse(Course course) async {
   if (response.statusCode == 200) {
     // If the server did return a 200 OK response,
     // then parse the JSON.
+    print(course.courseId);
+    print(course.courseName);
+    print(course.courseCredit);
     return response.statusCode;
   } else {
     // If the server did not return a 200 OK response,
     // then throw an exception.
+    print(course.courseId);
+    print(course.courseName);
+    print(course.courseCredit);
     throw Exception('Failed to update course.');
   }
 }

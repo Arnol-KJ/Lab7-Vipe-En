@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../model/student_model.dart';
 
-String ipA = '10.86.253.14'; // ipconf
+String ipA = '192.168.31.33'; // ipconf
 
 class AddStudentScreen extends StatefulWidget {
   const AddStudentScreen({super.key});

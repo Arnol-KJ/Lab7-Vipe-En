@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:lab7/model/student_model.dart';
 
-String ipA = '10.86.253.14'; // ipconf
+String ipA = '192.168.31.33'; // ipconf
 
 class EditExamresultScreen extends StatefulWidget {
   final ExamResult? examResult;
   const EditExamresultScreen({super.key, this.examResult});
-  
+
   @override
   State<EditExamresultScreen> createState() => _EditExamresultScreenState();
 }
@@ -26,7 +26,7 @@ class _EditExamresultScreenState extends State<EditExamresultScreen> {
     super.initState();
     examResult = widget.examResult!;
     studentController.text = examResult!.studentId;
-    courseController.text = examResult!.courseId;
+    courseController.text = examResult!.studentName;
     pointController.text = examResult!.examPoint;
   }
 
@@ -40,8 +40,9 @@ class _EditExamresultScreenState extends State<EditExamresultScreen> {
             onPressed: () async {
               int rt = await updateExamResult(
                 examResult!.studentId,
-                examResult!.courseId,
+                examResult!.studentName,
                 pointController.text,
+                examResult!.courseId,
               );
               if (rt != 0) {
                 Navigator.pop(context);
@@ -89,18 +90,30 @@ class _EditExamresultScreenState extends State<EditExamresultScreen> {
   }
 }
 
-Future<int> updateExamResult(String studentId, String courseId, String examPoint) async {
+Future<int> updateExamResult(
+  String studentId,
+  String studentName,
+  String examPoint,
+  String courseId,
+) async {
   final response = await http.put(
-    Uri.parse('http://$ipA:80/api/examresult.php?student_id=$studentId&course_id=$courseId'),
+    Uri.parse(
+      'http://$ipA:80/api/examresult.php?student_code=$studentId&course_id=$courseId',
+    ),
     headers: <String, String>{
       'Content-Type': 'application/json; charset=UTF-8',
     },
     body: jsonEncode(<String, String>{
       'student_id': studentId,
-      'course_id': courseId,
-      'exam_point': examPoint,
+      'student_name': studentName,
+      'point': examPoint,
     }),
   );
+  print('id : ${studentId}');
+  print('courseid : ${courseId}');
+  print('examPoint : ${examPoint}');
+  print("Status: ${response.statusCode}");
+  print("Body: ${response.body}");
   if (response.statusCode == 200) {
     return response.statusCode;
   } else {

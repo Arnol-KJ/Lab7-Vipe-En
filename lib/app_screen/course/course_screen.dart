@@ -6,7 +6,7 @@ import 'package:lab7/app_screen/course/add_course_screen.dart';
 import 'package:lab7/app_screen/course/edit_course_screen.dart';
 import 'package:lab7/model/student_model.dart';
 
-String ipA = '10.86.253.14'; // ipconf
+String ipA = '192.168.31.33'; // ipconf
 
 class CourseScreen extends StatefulWidget {
   static const routeName = '/course';

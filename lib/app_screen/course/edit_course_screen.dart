@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:lab7/model/student_model.dart';
 import 'package:http/http.dart' as http;
 
-String ipA = '10.86.253.14'; // ipconf
+String ipA = '192.168.31.33'; // ipconf
 
 class EditCourseScreen extends StatefulWidget {
   final Course? course;
@@ -93,7 +93,7 @@ class _EditCourseScreenState extends State<EditCourseScreen> {
 // ✅ แก้ฟังก์ชันให้เป็น updateCourse แทน updateStudent
 Future<int> updateCourse(Course course) async {
   final response = await http.put(
-    Uri.parse('http://$ipA:80/api/course.php?course_code=${course.courseId}'), // ✅ แก้ endpoint
+    Uri.parse('http://$ipA:80/api/course.php?course_key=${course.courseId}'), // ✅ แก้ endpoint
     headers: <String, String>{
       'Content-Type': 'application/json; charset=UTF-8',
     },
